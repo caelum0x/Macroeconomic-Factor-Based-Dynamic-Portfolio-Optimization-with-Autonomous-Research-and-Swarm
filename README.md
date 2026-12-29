@@ -1,5 +1,13 @@
 # Macroeconomic Factor-Based Dynamic Portfolio Optimization with Autonomous Research and Swarm Intelligence
 
+> **Correction, December 2026.** The out-of-sample Sharpe ratio of 1.33 to 1.41 reported in this thesis did not reproduce.
+>
+> I re-ran the pipeline with a fixed random seed and newly downloaded data. For 2022 to 2024, the best model in the re-run (XGBoost, 10 bps trading costs) reached a Sharpe ratio of 0.44, against -0.06 for SPY. That difference is not statistically significant (p = 0.45).
+>
+> The re-run also exposed a bug in `thesis_portfolio_opt/src/data/preprocessor.py`. The 63-day rolling z-score divides by zero when an interest rate stays flat, and the affected days are then dropped. This removed about 30% of the trading days from the re-run. The code here still contains the bug.
+>
+> I do not know whether the bug affected the original figures, and the gap between the two results is not fully explained. Please do not cite the results below as reproduced. The full audit is in [portfolio-thesis-preprint-2026](https://rithub.dev/caelum0x/portfolio-thesis-preprint-2026).
+
 ## Abstract
 
 This thesis presents an integrated framework for dynamic portfolio optimization combining three systems: (1) a macro-based ML prediction pipeline with 212 engineered features across 12 multi-asset ETFs, (2) an autonomous hyperparameter search engine (AutoResearch) inspired by Karpathy's AI scientist paradigm that ran 72 experiments across 5 feedback-loop iterations, and (3) a multi-agent swarm intelligence platform (MiroFish) with 14 financial agents providing risk overlay signals. Using U.S. data from 2005--2024 with strict out-of-sample evaluation (2022--2024), the integrated system achieves a Sharpe ratio of 1.33--1.41 depending on transaction cost assumptions (10 bps conservative, 3 bps institutional), returning +19.6--20.7% annualized versus SPY's +10.0%, with lower maximum drawdown (-17.8% vs -24.5%). LightGBM with macro-only features and concentrated allocation (max weight 60%) emerges as the dominant configuration, discovered through autonomous search. The swarm overlay provides a "beneficial risk" signal---reducing drawdown by 1.6% at the cost of lower Sharpe. OOS Sharpe differences are not statistically significant (p=0.79) due to the 3-year evaluation window, an honest limitation. The system provides industrial engineers with a reproducible, closed-loop methodology for financial decision-making under uncertainty.
