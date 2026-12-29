@@ -1,12 +1,12 @@
 # Macroeconomic Factor-Based Dynamic Portfolio Optimization with Autonomous Research and Swarm Intelligence
 
-> **Correction, December 2026.** The out-of-sample Sharpe ratio of 1.33 to 1.41 reported in this thesis did not reproduce.
+> **Correction, 29 December 2026.** The Sharpe ratio of 1.33 to 1.41 in this thesis is not an out-of-sample result. Please do not cite it as one.
 >
-> I re-ran the pipeline with a fixed random seed and newly downloaded data. For 2022 to 2024, the best model in the re-run (XGBoost, 10 bps trading costs) reached a Sharpe ratio of 0.44, against -0.06 for SPY. That difference is not statistically significant (p = 0.45).
+> The pipeline does produce it, and on today's data even more (1.58 to 1.67). But the stored models it uses were trained on data up to November 2024, so they had already seen 724 of the 753 test days. With the same setup trained only on data up to November 2021 and traded from the next day, the Sharpe ratio for 2022 to 2024 is **0.38** (10 bps) to **0.41** (3 bps), below the S&P 500 (SPY) at 0.57. In 2025 and 2026 the strategy is below SPY as well.
 >
-> The re-run also exposed a bug in `thesis_portfolio_opt/src/data/preprocessor.py`. The 63-day rolling z-score divides by zero when an interest rate stays flat, and the affected days are then dropped. This removed about 30% of the trading days from the re-run. The code here still contains the bug.
+> The settings were also chosen as the best of 72 experiments on the same test years.
 >
-> I do not know whether the bug affected the original figures, and the gap between the two results is not fully explained. Please do not cite the results below as reproduced. The full audit is in [portfolio-thesis-preprint-2026](https://rithub.dev/caelum0x/portfolio-thesis-preprint-2026).
+> A note that stood here earlier today said the result "did not reproduce" (0.44 against -0.06 for SPY). That re-run was wrong: it had dropped the returns of 224 of 753 days. The full check, with code, is in [portfolio-thesis-preprint-2026](https://rithub.dev/caelum0x/portfolio-thesis-preprint-2026).
 
 ## Abstract
 
